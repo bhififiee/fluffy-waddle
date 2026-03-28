@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YES💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#fdf6f0,#ffe3ec);
+  font-family:'Inter',sans-serif;
+  text-align:center;
+  overflow:hidden;
+  padding:20px;
+}
+
+.card{
+  max-width:500px;
+  width:100%;
+  animation:fadeIn 1.5s ease;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  color:#d46a7e;
+  font-size:26px;
+  animation:pop 1s ease;
+}
+
+p{
+  font-size:14px;
+  line-height:1.7;
+  margin-top:10px;
+  animation:fadeIn 2s ease;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 22px;
+  border:none;
+  border-radius:25px;
+  background:#f48ca6;
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 5px 20px rgba(244,140,166,0.6);
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pop{
+  0%{transform:scale(0.7);}
+  100%{transform:scale(1);}
+}
+
+/* confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+
+/* cats */
+.hapi{
+  position:absolute;
+  font-size:28px;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
+
+/* profile image */
+.profile{
+  width:140px;
+  height:140px;
+  margin:15px auto;
+
+  border-radius:12px;   /* 🔥 square with soft corners (change to 0 for sharp) */
+  object-fit:cover;
+
+  opacity:0;
+  transform:scale(0.8);
+  transition:all 0.8s ease;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* MOBILE */
+@media (max-width:600px){
+  h1{font-size:22px;}
+  p{font-size:13px;}
+  .hapi{font-size:22px;}
+  button{font-size:13px;padding:10px 18px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🐱 cats -->
+<div class="hapi" style="top:10%; left:5%;">🐱</div>
+<div class="hapi" style="top:20%; right:10%;">🐱</div>
+<div class="hapi" style="top:60%; left:8%;">🐱</div>
+<div class="hapi" style="bottom:10%; right:5%;">🐱</div>
+<div class="hapi" style="top:40%; left:45%;">🐱</div>
+<div class="hapi" style="bottom:25%; left:20%;">🐱</div>
+<div class="hapi" style="top:70%; right:30%;">🐱</div>
+<div class="hapi" style="top:15%; left:70%;">🐱</div>
+
+<div class="card">
+  <h1>You said YES😭💖</h1>
+
+  <!-- your image -->
+  <img src="image.jpeg" class="profile" id="me">
+
+  <p>
+    this genuinely made my day.<br><br>
+    i’d really like to know you better.<br><br>
+    now text me on instagram :)<br><br>
+
+    i’m too shy to ask for your number😔<br>
+    and honestly instagram is more fun anyway<br>
+    we can send memes there😂<br><br>
+
+    also slight technical issue😭<br>
+    i don’t have the money or skills to build a chat system here<br>
+    so instagram is the only option for now💀
+  </p>
+
+  <button onclick="window.open('https://www.instagram.com/bhififiee/')">
+    Message me 💌
+  </button>
+</div>
+
+<script>
+/* confetti */
+function createConfetti(){
+  const conf = document.createElement("div");
+  conf.className = "confetti";
+  conf.style.left = Math.random()*100 + "vw";
+  conf.style.animationDuration = (Math.random()*3+2) + "s";
+  conf.style.background = ["#ff8fab","#ffc2d1","#cdb4db","#bde0fe"][Math.floor(Math.random()*4)];
+  document.body.appendChild(conf);
+
+  setTimeout(()=>conf.remove(),5000);
+}
+setInterval(createConfetti, 100);
+
+/* image reveal */
+setTimeout(()=>{
+  const img = document.getElementById("me");
+  img.style.opacity = "1";
+  img.style.transform = "scale(1)";
+},1200);
+</script>
+
+</body>
+</html>

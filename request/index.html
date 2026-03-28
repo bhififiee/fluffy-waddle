@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hey Sage :)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#fdf6f0,#fbeff5,#eaf2ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Inter',sans-serif;
+  overflow:hidden;
+  padding:20px;
+}
+
+/* card */
+.card{
+  width:100%;
+  max-width:650px;
+  padding:40px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(15px);
+  box-shadow:0 25px 70px rgba(0,0,0,0.08);
+  text-align:center;
+}
+
+/* title */
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  color:#d46a7e;
+  margin-bottom:15px;
+}
+
+/* typing text */
+#text{
+  font-size:14px;
+  line-height:1.8;
+  color:#444;
+  min-height:150px;
+}
+
+/* buttons */
+.buttons{
+  margin-top:25px;
+  height:160px;
+  position:relative;
+}
+
+button{
+  position:absolute;
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  font-size:14px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yesBtn{
+  background:#f48ca6;
+  color:white;
+  left:20%;
+  box-shadow:0 5px 15px rgba(244,140,166,0.4);
+}
+
+#yesBtn:hover{
+  transform:scale(1.1);
+}
+
+#noBtn{
+  background:#0ebcf6;
+  color:white;
+  left:55%;
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  color:#f8a5c2;
+  font-size:18px;
+  animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* cats */
+.cat{
+  position:absolute;
+  width:70px;
+  opacity:0.8;
+  bottom:0;
+}
+
+/* MOBILE */
+@media (max-width:600px){
+  h1{font-size:22px;}
+  #text{font-size:13px;}
+  .card{padding:25px;}
+  .buttons{height:140px;}
+  button{font-size:13px;padding:8px 18px;}
+  #yesBtn{left:10%;}
+  #noBtn{left:55%;}
+  .cat{width:50px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- music (tap required on mobile) -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<img class="cat" src="https://placekitten.com/200/200" style="left:5%;">
+<img class="cat" src="https://placekitten.com/210/210" style="right:5%;">
+
+<div class="card">
+  <h1>Hey Sage :)</h1>
+  <p id="text"></p>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="goYes()">Yes 💖</button>
+    <button id="noBtn">No 😶</button>
+  </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+/* play music on first click */
+document.body.addEventListener("click", ()=>{
+  music.play();
+}, {once:true});
+
+const message = `
+Hi this is Pranav.
+
+I know this is random but let’s be honest,
+normal messages are boring and I didn’t want to be just another “hey”.
+
+So I did something a little extra.
+
+Yeah, this whole thing took me around 3 hours😭
+which either makes me dedicated or slightly insane.
+
+Also, just to be clear
+I’m not rich, I can’t offer luxury dates and fancy stuff,
+but I can put in effort like this.
+
+I might be a little nerdy, a little goofy,
+and definitely not the smoothest person ever
+but I make things interesting.
+
+We’ve barely talked, but you already seem like
+someone I’d actually enjoy knowing properly.
+
+So here’s the deal 
+
+I’ve made the effort,
+now it’s your turn to make a decision.
+
+I know this website looks like shit and is ugly af,
+but if this works out i'll make a app for you.
+
+Do you want to go on a date with me or are you going to miss out?😏
+`;
+
+let i = 0;
+function type(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(type, 25);
+  }
+}
+type();
+
+/* smooth transition */
+function goYes(){
+  document.body.style.transition = "0.8s";
+  document.body.style.opacity = "0";
+
+  setTimeout(()=>{
+    window.location.href="yes.html";
+  },800);
+}
+
+/* NO button chaos */
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+const texts = [
+  "Are you sure?",
+  "Think again😭",
+  "That hurts😔",
+  "No doesn’t exist",
+  "Try Yes👀",
+  "Missed😏",
+  "Still no?",
+  "Last chance💀",
+  "Just press YES"
+];
+
+let yesScale = 1;
+
+function moveNo() {
+  const x = Math.random() * 80;
+  const y = Math.random() * 80;
+
+  noBtn.style.left = x + "%";
+  noBtn.style.top = y + "%";
+
+  noBtn.innerText = texts[Math.floor(Math.random() * texts.length)];
+  noBtn.style.transform = `scale(${Math.random() * 0.4 + 0.8})`;
+
+  yesScale += 0.05;
+  yesBtn.style.transform = `scale(${yesScale})`;
+  yesBtn.style.boxShadow = "0 0 25px rgba(244,140,166,0.9)";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("mousedown", moveNo);
+
+/* hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
